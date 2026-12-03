@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tênis &amp; Calçados — Velforce Empire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- ===== FAIXA DE CUPOM ===== -->
+  <div class="promo">
+    <button class="promo-seta" data-promo="-1" aria-label="Anterior">&#8249;</button>
+    <p id="promoTexto"></p>
+    <button class="promo-seta" data-promo="1" aria-label="Próximo">&#8250;</button>
+  </div>
+
+  <!-- ===== CABEÇALHO ===== -->
+  <header class="topo">
+    <div class="container topo-linha">
+      <a href="tenis.html" class="logo">
+        <!-- Coloque sua logo em img/logo.png -->
+        <img src="../img/logo.png" alt="" onerror="this.outerHTML='<span class=&quot;logo-ve&quot;>VE</span>'">
+        <span>VELFORCE<small>EMPIRE</small></span>
+      </a>
+      <div class="busca">
+        <input type="search" id="busca" placeholder="Buscar tênis, camisas de time, bolas..." aria-label="Buscar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      </div>
+      <div class="icones">
+        <button data-aviso="Rastreio de pedidos" aria-label="Rastrear pedido"><svg viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 3v3h-8"/><circle cx="6" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></button>
+        <button id="btnFavoritos" aria-label="Favoritos"><svg viewBox="0 0 24 24"><path d="M12 20S3 14.5 3 8.8A4.8 4.8 0 0 1 12 6a4.8 4.8 0 0 1 9 2.8C21 14.500 12 20 12 20z"/></svg><b id="qtdFav"></b></button>
+        <button data-aviso="Minha conta" aria-label="Minha conta"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 4-7 8-7s8 2 8 7"/></svg></button>
+        <button id="btnCarrinho" aria-label="Carrinho"><svg viewBox="0 0 24 24"><path d="M3 4h2l3 11h10l3-8H7"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg><b id="qtdCarrinho"></b></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MENU (troque o # pelo link das suas outras páginas) ===== -->
+  <nav class="menu">
+    <a href="#" data-aviso="Início">Início</a>
+    <a href="tenis.html" class="ativo" id="menuTenis">Tênis</a>
+    <a href="#" data-aviso="Bolas">Bolas</a>
+    <a href="#" data-aviso="Acessórios">Acessórios</a>
+    <a href="#" data-aviso="Camisas">Camisas</a>
+    <a href="#" data-aviso="Lançamentos">Lançamentos</a>
+    <a href="#" id="menuFavoritos">Favoritos</a>
+  </nav>
+
+  <!-- ===== CONTEÚDO ===== -->
+  <main class="container">
+    <h1>Tênis &amp; Calçados</h1>
+    <p class="subtitulo">Tênis, botas e chinelos com fotos reais</p>
+
+    <div class="abas">
+      <button class="ativo" data-tipo="todos">Todos</button>
+      <button data-tipo="tenis">Tênis</button>
+      <button data-tipo="botas">Botas</button>
+      <button data-tipo="chinelos">Chinelos</button>
+    </div>
+
+    <div class="loja">
+      <aside>
+        <form class="filtros" id="filtros">
+          <div class="filtros-topo"><h2>Filtros</h2><button type="button" id="limpar">Limpar</button></div>
+
+          <h3>Marca</h3>
+          <div id="marcas"></div>
+
+          <h3>Gênero</h3>
+          <label><input type="radio" name="genero" value="todos" checked> Todos</label>
+          <label><input type="radio" name="genero" value="m"> Masculino</label>
+          <label><input type="radio" name="genero" value="f"> Feminino</label>
+
+          <h3>Preço</h3>
+          <label><input type="radio" name="preco" value="0-99999" checked> Todos</label>
+          <label><input type="radio" name="preco" value="0-100"> Até R$ 100</label>
+          <label><input type="radio" name="preco" value="100-200"> R$ 100 a R$ 200</label>
+          <label><input type="radio" name="preco" value="200-350"> R$ 200 a R$ 350</label>
+          <label><input type="radio" name="preco" value="350-99999"> Acima de R$ 350</label>
+        </form>
+      </aside>
+
+      <section>
+        <div class="barra">
+          <span id="contagem"></span>
+          <label>Ordenar
+            <select id="ordem">
+              <option value="relevancia">Relevância</option>
+              <option value="menor">Menor preço</option>
+              <option value="maior">Maior preço</option>
+              <option value="nota">Melhor avaliação</option>
+            </select>
+          </label>
+        </div>
+        <div class="grade" id="grade"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer>
+    <div class="container rodape">
+      <div>
+        <p class="marca"><span>VELFORCE</span> EMPIRE</p>
+        <p>Artigos esportivos com alma de realeza. Performance<br>e estilo para quem treina como campeão.</p>
+        <div class="redes">
+          <a href="#" data-aviso="Instagram" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".5"/></svg></a>
+          <a href="#" data-aviso="TikTok" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3v12a4 4 0 1 1-4-4M14 3c0 3 2 5 5 5"/></svg></a>
+          <a href="#" data-aviso="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z"/></svg></a>
+          <a href="#" data-aviso="X" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+          <a href="#" data-aviso="Facebook" aria-label="Facebook"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 8h-1a2 2 0 0 0-2 2v11M9 13h6"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Loja</h4>
+        <a href="tenis.html">Tênis</a><a href="#" data-aviso="Bolas">Bolas</a><a href="#" data-aviso="Acessórios">Acessórios</a><a href="#" data-aviso="Camisas">Camisas</a><a href="#" data-aviso="Lançamentos">Lançamentos</a><a href="#" data-aviso="Favoritos">Favoritos</a>
+      </div>
+      <div>
+        <h4>Ajuda</h4>
+        <a href="#" data-aviso="Meus pedidos">Meus pedidos</a><a href="#" data-aviso="Rastrear pedido">Rastrear pedido</a><a href="#" data-aviso="Trocas e devoluções">Trocas e devoluções</a><a href="#" data-aviso="Perguntas frequentes">Perguntas frequentes</a><a href="#" data-aviso="Contato">Contato</a><a href="#" data-aviso="Sobre nós">Sobre nós</a>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <p>Seg a sex · 9h às 18h<br>WhatsApp (11) 99999-0000<br>contato@velforce.empire</p>
+        <h4>Pagamento</h4>
+        <div class="pagamentos"><i>Pix</i><i>Visa</i><i>Master</i><i>Elo</i><i>Amex</i><i>Boleto</i></div>
+      </div>
+    </div>
+    <div class="container direitos"><span>© 2026 Velforce Empire · CNPJ 12.345.678/0001-90</span><span>Compra segura · Entrega para todo o Brasil</span></div>
+  </footer>
+
+  <!-- ===== BOTÕES FLUTUANTES ===== -->
+  <button class="flutuante robo" id="btnRobo" aria-label="Abrir assistente">
+    <svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4M2 13v3M22 13v3M9 17h6"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/></svg>
+  </button>
+  <a class="flutuante whats" href="https://wa.me/5511999990000" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A9 9 0 1 1 8 19.500z"/><path d="M9 8c-1 4 3 8 7 7l.5-2-2.500-1-1 1c-1.500-.5-2.500-1.500-3-3l1-1-1-2z"/></svg>
+  </a>
+
+  <!-- ===== ASSISTENTE VIRTUAL ===== -->
+  <div class="chat" id="chat" hidden>
+    <div class="chat-topo"><strong>Assistente Velforce</strong><button id="fecharChat" aria-label="Fechar">&times;</button></div>
+    <div class="chat-msgs" id="mensagens" aria-live="polite"></div>
+    <div class="chat-sugestoes">
+      <button>Tênis até R$ 350</button><button>Cupons</button><button>Qual meu tamanho?</button><button>Trocas</button>
+    </div>
+    <form id="chatForm"><input id="chatTexto" placeholder="Digite sua pergunta..." autocomplete="off"><button>Enviar</button></form>
+  </div>
+
+  <!-- ===== JANELA DE TAMANHO E CARRINHO ===== -->
+  <dialog id="janela"></dialog>
+  <div class="aviso" id="aviso"></div>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
